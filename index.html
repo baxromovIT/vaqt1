@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XRONOS // VAQT MASHINASI VA KVANT ARXIVI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #06070d;
+      --panel-bg: rgba(12, 16, 28, 0.78);
+      --accent-primary: #00f5d4;
+      --accent-secondary: #ff9f1c;
+      --accent-glow: rgba(0, 245, 212, 0.35);
+      --border-color: rgba(0, 245, 212, 0.28);
+      --text-main: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-primary) #090b14;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.8s ease;
+    }
+
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Quantum Vortex Canvas */
+    #vortexCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Cyber Grid Overlay */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism Chronos Panels */
+    .xronos-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(255, 255, 255, 0.02);
+      transition: border-color 0.6s ease, box-shadow 0.6s ease, transform 0.25s ease;
+    }
+
+    .xronos-card:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .accent-text {
+      color: var(--accent-primary);
+      transition: color 0.6s ease;
+    }
+
+    .amber-text {
+      color: var(--accent-secondary);
+    }
+
+    .glow-btn {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #05060a;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 0 0 24px var(--accent-glow);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.3s ease;
+    }
+
+    .glow-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      filter: brightness(1.1);
+      box-shadow: 0 0 36px var(--accent-glow);
+    }
+
+    .glow-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Rotating Temporal Ring */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .ring-cw { animation: spinSlow 24s linear infinite; }
+    .ring-ccw { animation: spinReverse 16s linear infinite; }
+
+    /* Warp Flash Effect */
+    #warpOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at center, #ffffff 0%, var(--accent-primary) 35%, #05070e 85%);
+      transition: opacity 0.35s ease;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 8px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      border: 3px solid #06070d;
+      box-shadow: 0 0 14px var(--accent-primary);
+      cursor: pointer;
+    }
+
+    /* Toggle Switch */
+    .anomaly-toggle:checked + .toggle-track {
+      background-color: var(--accent-primary);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .anomaly-toggle:checked + .toggle-track .toggle-dot {
+      transform: translateX(22px);
+      background-color: #05070e;
+    }
+
+    .nav-pill.active {
+      background: rgba(0, 245, 212, 0.14);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-teal-400 selection:text-black">
+
+  <!-- Quantum Vortex Background -->
+  <canvas id="vortexCanvas"></canvas>
+  <div class="cyber-grid"></div>
+  <div id="warpOverlay"></div>
+
+  <!-- Toast Notification Box -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 max-w-sm pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div class="xronos-card rounded-2xl px-4 py-3 border-l-4 border-teal-400 shadow-2xl flex items-center gap-3">
+      <span id="toastIcon" class="text-xl">⚡</span>
+      <div>
+        <div id="toastTitle" class="font-orbitron text-xs font-bold uppercase tracking-wider accent-text">TIZIM XABARI</div>
+        <div id="toastMsg" class="text-xs text-slate-200 mt-0.5">Kvant sinxronizatsiyasi faol.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#06070d]/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="relative w-10 h-10 rounded-xl flex items-center justify-center bg-white/5 border border-white/15">
+          <svg class="w-7 h-7 accent-text ring-cw" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
+            <circle cx="18" cy="18" r="7" stroke="#ff9f1c" stroke-width="2"/>
+            <circle cx="18" cy="18" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-orbitron font-black text-base sm:text-lg tracking-wider flex items-center gap-2">
+            <span>XRONOS</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 font-mono-code">v9.4 KVANT</span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-mono-code">VAQT MASHINASI VA MULTIVERS LABORATORIYASI</p>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full py-1">
+        <button data-target="sec-machine" class="nav-pill active px-3 py-2 rounded-xl border border-white/10 text-xs font-semibold whitespace-nowrap transition">
+          ⏳ Vaqt Mashinasi
+        </button>
+        <button data-target="sec-butterfly" class="nav-pill px-3 py-2 rounded-xl border border-white/10 text-xs font-semibold whitespace-nowrap transition">
+          🦋 Kapalak Effekti
+        </button>
+        <button data-target="sec-capsule" class="nav-pill px-3 py-2 rounded-xl border border-white/10 text-xs font-semibold whitespace-nowrap transition">
+          🔐 Vaqt Kapsulasi
+        </button>
+        <button data-target="sec-quiz" class="nav-pill px-3 py-2 rounded-xl border border-white/10 text-xs font-semibold whitespace-nowrap transition">
+          🧠 Kvant Viktorina
+        </button>
+      </nav>
+
+      <!-- Live Clock & Sound Toggle -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden md:flex flex-col items-end font-mono-code text-[11px]">
+          <span class="text-slate-400">JORIY BAZA VAQTI</span>
+          <span id="liveClock" class="accent-text font-bold">2026.11.30 // 10:25:00</span>
+        </div>
+        <button id="soundToggleBtn" title="Kvant ovoz effektlari" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-sm transition flex items-center gap-1.5">
+          <span id="soundIcon">🔊</span>
+          <span class="hidden sm:inline text-xs font-mono-code" id="soundLabel">OVOZ: YOQ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12">
+
+    <!-- ========================================================= -->
+    <!-- SECTION 1: VAQT MASHINASI (TIME TRAVEL CONSOLE)           -->
+    <!-- ========================================================= -->
+    <section id="sec-machine" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono-code accent-text mb-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            XRONO-YADRO BARQAROR // KVANT SAKRASHGA TAYYOR
+          </div>
+          <h1 class="font-orbitron text-2xl sm:text-4xl font-black tracking-tight">
+            VAQT MASHINASI <span class="amber-text">KONSOLI</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1 max-w-2xl">
+            Davrni tanlang yoki xronometrik g‘ildirakni aylantiring. Sakrash amalga oshirilganda koinotning atmosfera ko‘rsatkichlari, rang spektri va tarixiy artefaktlar jonlanadi.
+          </p>
+        </div>
+
+        <!-- Jump Counter Badge -->
+        <div class="xronos-card rounded-2xl px-4 py-3 flex items-center gap-4 self-start">
+          <div>
+            <div class="text-[11px] font-mono-code text-slate-400">AMALGA OSHIRILGAN SAKRASHLAR</div>
+            <div id="jumpCountDisplay" class="font-orbitron text-2xl font-black accent-text">001</div>
+          </div>
+          <div class="h-8 w-px bg-white/15"></div>
+          <div>
+            <div class="text-[11px] font-mono-code text-slate-400">VAQT SILJISHI (Δt)</div>
+            <div id="timeDeltaDisplay" class="font-mono-code text-sm font-bold text-amber-300">0 YIL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Era Quick Selector Pills -->
+      <div id="eraSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Main Time Console Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Temporal Reactor & Year Dial -->
+        <div class="lg:col-span-5 xronos-card rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-mono-code text-xs text-slate-400">XRONO-KOMPAS // 01</span>
+            <span id="eraCodeBadge" class="font-mono-code text-xs px-2.5 py-1 rounded-lg bg-white/10 accent-text font-bold">ERA-2026</span>
+          </div>
+
+          <!-- Interactive Circular Reactor -->
+          <div class="relative mx-auto my-2 w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+            <svg class="absolute inset-0 w-full h-full ring-cw opacity-75" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" class="accent-text" stroke-width="1.5" stroke-dasharray="10 6" />
+              <circle cx="100" cy="100" r="78" fill="none" stroke="#ff9f1c" stroke-width="2" stroke-dasharray="28 12" />
+            </svg>
+            <svg class="absolute inset-4 w-[calc(100%-2rem)] h-[calc(100%-2rem)] ring-ccw opacity-60" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" class="accent-text" stroke-width="3" stroke-dasharray="4 14" />
+            </svg>
+
+            <!-- Center Year Display -->
+            <div class="relative z-10 text-center bg-[#070912]/90 border border-white/15 rounded-full w-40 h-40 sm:w-44 sm:h-44 flex flex-col items-center justify-center p-3 shadow-inner">
+              <span class="text-[10px] font-mono-code text-slate-400 tracking-widest">MANZIL YILI</span>
+              <div id="dialYearText" class="font-orbitron text-xl sm:text-2xl font-black accent-text mt-1 leading-tight">2026</div>
+              <div id="dialEraShort" class="text-[11px] font-mono-code text-amber-300 mt-1">HOZIRGI DAVR</div>
+            </div>
+          </div>
+
+          <!-- Fine-Tune Timeline Slider -->
+          <div class="mt-5 space-y-2">
+            <div class="flex justify-between text-xs font-mono-code text-slate-400">
+              <span>-65 MLN YIL</span>
+              <span>DAVR SLAYDERI</span>
+              <span>+3050 YIL</span>
+            </div>
+            <input id="eraSlider" type="range" min="0" max="5" step="1" value="3" class="w-full" />
+          </div>
+
+          <!-- Jump Action Button -->
+          <button id="jumpBtn" class="glow-btn w-full mt-6 py-4 rounded-2xl font-orbitron text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+            <span>⚡ VAQTGA SAKRASHNI BOSHLASH</span>
+          </button>
+        </div>
+
+        <!-- Right: Holographic Era Viewport & Telemetry -->
+        <div class="lg:col-span-7 xronos-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <!-- Top Era Banner -->
+            <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/10">
+              <div class="flex items-center gap-4">
+                <div id="eraHologramIcon" class="w-16 h-16 rounded-2xl bg-white/5 border border-white/15 flex items-center justify-center text-4xl shadow-lg">
+                  🌐
+                </div>
+                <div>
+                  <div id="eraSubtitle" class="font-mono-code text-xs amber-text uppercase tracking-wider">KVANT AXBOROT ASRINING CHO‘QQISI</div>
+                  <h2 id="eraTitle" class="font-orbitron text-xl sm:text-2xl font-bold mt-0.5">2026-YIL // TOSHKENT KVANT MARKAZI</h2>
+                </div>
+              </div>
+              <span id="eraDangerBadge" class="px-3 py-1 rounded-xl text-xs font-mono-code font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                XAVF DARAJASI: PAST
+              </span>
+            </div>
+
+            <!-- Era Description -->
+            <p id="eraDescription" class="text-slate-200 text-sm sm:text-base leading-relaxed mt-4">
+              Sun’iy intellekt, kvant aloqa tarmoqlari va qayta tiklanuvchi energiya insoniyat kundalik hayotiga to‘liq integratsiya bo‘lgan davr. Vaqt sayohati nazariyasi ilk bor amaliy tajribaga aylandi.
+            </p>
+
+            <!-- Environmental Telemetry Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                <div class="text-[11px] font-mono-code text-slate-400">HARORAT</div>
+                <div id="statTemp" class="font-orbitron text-lg font-bold accent-text mt-1">+18°C</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                <div class="text-[11px] font-mono-code text-slate-400">ATMOSFERA CO₂</div>
+                <div id="statCo2" class="font-orbitron text-lg font-bold text-amber-300 mt-1">424 ppm</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                <div class="text-[11px] font-mono-code text-slate-400">RADIATSIYA</div>
+                <div id="statRad" class="font-orbitron text-lg font-bold text-sky-300 mt-1">0.12 µSv</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-2xl p-3">
+                <div class="text-[11px] font-mono-code text-slate-400">SIVILIZATSIYA</div>
+                <div id="statCiv" class="font-orbitron text-lg font-bold text-purple-300 mt-1">0.74 Tip</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Artifact Scanner -->
+          <div class="mt-6 bg-black/40 border border-white/10 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono-code text-xs accent-text font-bold">📡 DAVR ARTEFAKTI SKANERI</span>
+              <button id="scanArtifactBtn" class="text-xs font-mono-code px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+                🔍 Artefaktni tahlil qilish
+              </button>
+            </div>
+            <div id="artifactName" class="font-semibold text-sm text-amber-300">Kvant Xrono-Modulyator Kristalli</div>
+            <p id="artifactDetail" class="text-xs text-slate-300 mt-1">
+              Ushbu davrda vaqt oqimini barqarorlashtiruvchi sun’iy kvant panjarasi. Skanerlash tugmasini bosib yashirin ma’lumotni oching.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 2: KAPALAK EFFEKTI SIMULYATORI (BUTTERFLY EFFECT) -->
+    <!-- ========================================================= -->
+    <section id="sec-butterfly" class="space-y-6 pt-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-code text-xs amber-text uppercase tracking-widest">PARALLEL OLAMLAR DIVERGENSIYASI</span>
+          <h2 class="font-orbitron text-2xl sm:text-3xl font-black mt-1">
+            KAPALAK EFFEKTI <span class="accent-text">SIMULYATORI</span>
+          </h2>
+          <p class="text-slate-300 text-sm mt-1 max-w-2xl">
+            O‘tmishdagi burilish nuqtalarini o‘zgartiring va 2026-yildagi muqobil reallik qanday o‘zgarishini jonli ravishda kuzating.
+          </p>
+        </div>
+        <button id="resetButterflyBtn" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono-code transition self-start cursor-pointer">
+          ↺ ASLIY VAQT CHIZIG‘IGA QAYTISH
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Historical Anomaly Switches -->
+        <div class="lg:col-span-6 space-y-3" id="butterflyTogglesList">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Right: Alternate Reality Dashboard -->
+        <div class="lg:col-span-6 xronos-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div>
+                <div class="text-[11px] font-mono-code text-slate-400">AKTIV VAQT CHIZIG‘I KODI</div>
+                <div id="timelineCode" class="font-orbitron text-xl font-black accent-text">ALPHA-2026 // ASLIY</div>
+              </div>
+              <div class="text-right">
+                <div class="text-[11px] font-mono-code text-slate-400">KVANT BARQARORLIK</div>
+                <div id="stabilityPercent" class="font-orbitron text-xl font-black text-emerald-400">100%</div>
+              </div>
+            </div>
+
+            <!-- Stability Progress Bar -->
+            <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden mt-4">
+              <div id="stabilityBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-amber-400 transition-all duration-500" style="width: 100%;"></div>
+            </div>
+
+            <!-- Alternate World Outcome Summary -->
+            <div class="mt-5 bg-white/5 border border-white/10 rounded-2xl p-4">
+              <div class="text-xs font-mono-code amber-text font-bold mb-1">🌍 MUQOBIL 2026-YIL MANZARASI:</div>
+              <h3 id="altWorldTitle" class="font-orbitron text-lg font-bold text-white">Standart Raqamli Sivilizatsiya</h3>
+              <p id="altWorldDesc" class="text-sm text-slate-300 mt-2 leading-relaxed">
+                Tarix o‘zining tabiiy o‘zanida rivojlangan. Insoniyat kosmik tadqiqotlarni endi boshlamoqda, energiya asosan an’anaviy va quyosh manbalaridan olinadi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Metrics Comparison -->
+          <div class="grid grid-cols-3 gap-3 mt-5">
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-mono-code text-slate-400">TEXNOLOGIYA INDEKSI</div>
+              <div id="altTechScore" class="font-orbitron text-lg sm:text-xl font-black accent-text mt-1">100</div>
+            </div>
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-mono-code text-slate-400">EKOLOGIYA HOLATI</div>
+              <div id="altEcoScore" class="font-orbitron text-lg sm:text-xl font-black text-emerald-400 mt-1">62%</div>
+            </div>
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-3 text-center">
+              <div class="text-[10px] font-mono-code text-slate-400">PARADOKS XAVFI</div>
+              <div id="altParadoxRisk" class="font-orbitron text-lg sm:text-xl font-black text-amber-300 mt-1">0%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 3: VAQT KAPSULASI VA PARADOKS DETEKTORI           -->
+    <!-- ========================================================= -->
+    <section id="sec-capsule" class="space-y-6 pt-4">
+      <div>
+        <span class="font-mono-code text-xs accent-text uppercase tracking-widest">XRONO-SHIFRLANGAN XABARLAR VA MANTIQ</span>
+        <h2 class="font-orbitron text-2xl sm:text-3xl font-black mt-1">
+          VAQT KAPSULASI VA <span class="amber-text">PARADOKS LAB</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Time Capsule Creator -->
+        <div class="lg:col-span-7 xronos-card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-orbitron text-lg font-bold">🔐 KVANT VAQT KAPSULASI YARATISH</h3>
+            <span class="text-xs font-mono-code px-2.5 py-1 rounded-lg bg-teal-500/15 accent-text">AES-XRONO-256</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Kelajakdagi o‘zingizga yoki 3000-yil avlodlariga maktub qoldiring. Xabar kvant xesh bilan muhrlanadi va brauzer xotirasida saqlanadi.
+          </p>
+
+          <form id="capsuleForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-mono-code text-slate-400 mb-1">JO‘NATUVCHI ISMI / TAXALLUS</label>
+                <input id="capSender" type="text" required placeholder="Masalan: Xrono-Sayohatchi" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono-code text-slate-400 mb-1">OCHILISH YILI (MANZIL)</label>
+                <select id="capTargetYear" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400">
+                  <option value="2030">2030-yil (+4 yil)</option>
+                  <option value="2050">2050-yil (+24 yil)</option>
+                  <option value="2099">2099-yil (+73 yil)</option>
+                  <option value="2500">2500-yil (+474 yil)</option>
+                  <option value="3050">3050-yil (+1024 yil)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono-code text-slate-400 mb-1">MAXFIY XABAR MATNI</label>
+              <textarea id="capMessage" rows="3" required placeholder="Kelajakdagi olamga xabaringizni yozing..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-sm text-white focus:outline-none focus:border-teal-400"></textarea>
+            </div>
+
+            <button type="submit" class="glow-btn px-5 py-3 rounded-xl font-orbitron text-xs sm:text-sm cursor-pointer">
+              🚀 KAPSULANI VAQT OQIMIGA MUHRLASH
+            </button>
+          </form>
+
+          <!-- Stored Capsules List -->
+          <div class="pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-mono-code text-slate-400">MUHRLANGAN KAPSULALAR ARXIVI</span>
+              <span id="capsuleCountBadge" class="text-xs font-mono-code accent-text">0 ta kapsula</span>
+            </div>
+            <div id="capsulesList" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Grandfather Paradox Simulator -->
+        <div class="lg:col-span-5 xronos-card rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono-code text-xs amber-text font-bold">⚠️ PARADOKS SIMULYATORI</span>
+              <span class="text-xs font-mono-code text-slate-400">KVANT MANTIQ</span>
+            </div>
+            <h3 class="font-orbitron text-lg font-bold">“BOBO PARADOKSI” TAJRIBASI</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+              Tasavvur qiling: siz o‘tmishga qaytdingiz va vaqt mashinasini ixtiro qilishingizga sabab bo‘lgan voqeani bekor qildingiz. Koinot qanday javob beradi? Nazariyani tanlang:
+            </p>
+
+            <div class="space-y-2.5 mt-4">
+              <button data-paradox="novikov" class="paradox-btn w-full text-left p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+                <div class="font-bold text-sm accent-text">1. Novikov O‘z-o‘zini Moslashtirish Prinsipi</div>
+                <div class="text-xs text-slate-400 mt-0.5">Koinot o‘tmishni o‘zgartirishga fizik jihatdan yo‘l qo‘ymaydi.</div>
+              </button>
+
+              <button data-paradox="multiverse" class="paradox-btn w-full text-left p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+                <div class="font-bold text-sm text-amber-300">2. Ko‘p Olamlar (Everett) Tarmoqlanishi</div>
+                <div class="text-xs text-slate-400 mt-0.5">Yangi parallel koinot ajralib chiqadi, asliy chiziq saqlanadi.</div>
+              </button>
+
+              <button data-paradox="collapse" class="paradox-btn w-full text-left p-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer">
+                <div class="font-bold text-sm text-rose-400">3. Kvant Kogerentlik Yemirilishi</div>
+                <div class="text-xs text-slate-400 mt-0.5">Vaqt zanjiri uziladi va sayohatchi superpozitsiyada qoladi.</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Paradox Result Box -->
+          <div id="paradoxResultBox" class="mt-4 p-4 rounded-2xl bg-black/50 border border-white/10">
+            <div class="text-[11px] font-mono-code text-slate-400">SIMULYATSIYA NATIJASI:</div>
+            <div id="paradoxResultTitle" class="font-orbitron text-sm font-bold accent-text mt-1">Nazariyani tanlang...</div>
+            <p id="paradoxResultDesc" class="text-xs text-slate-300 mt-1">
+              Yuqoridagi 3 ta kvant fizikasi modelidan birini bosib, vaqt paradoksining yechimini ko‘ring.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECTION 4: KVANT VIKTORINA (TEMPORAL KNOWLEDGE SCANNER)   -->
+    <!-- ========================================================= -->
+    <section id="sec-quiz" class="space-y-6 pt-4 pb-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-code text-xs accent-text uppercase tracking-widest">XRONO-AGENT ATTESTATSIYASI</span>
+          <h2 class="font-orbitron text-2xl sm:text-3xl font-black mt-1">
+            KVANT VA VAQT FIZIKASI <span class="amber-text">VIKTORINASI</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-3 font-mono-code text-xs">
+          <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">BALL: <strong id="quizScore" class="accent-text">0</strong></span>
+          <span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">SERIYA: <strong id="quizStreak" class="amber-text">0x</strong></span>
+        </div>
+      </div>
+
+      <div class="xronos-card rounded-3xl p-6 sm:p-8">
+        <div id="quizContainer">
+          <div class="flex items-center justify-between text-xs font-mono-code text-slate-400 mb-3">
+            <span id="quizProgressText">SAVOL 1 / 8</span>
+            <span id="quizCategoryBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 accent-text">NISBIYLIK NAZARIYASI</span>
+          </div>
+
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-6">
+            <div id="quizProgressBar" class="h-full bg-teal-400 transition-all duration-300" style="width: 12.5%;"></div>
+          </div>
+
+          <h3 id="quizQuestionText" class="font-orbitron text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+            Savol yuklanmoqda...
+          </h3>
+
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <div id="quizFeedbackBox" class="hidden mt-5 p-4 rounded-2xl bg-black/50 border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p id="quizFeedbackText" class="text-sm text-slate-200"></p>
+            <button id="quizNextBtn" class="glow-btn px-5 py-2.5 rounded-xl font-orbitron text-xs whitespace-nowrap cursor-pointer">
+              KEYINGI SAVOL ➔
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Final Result Screen -->
+        <div id="quizResultScreen" class="hidden text-center py-6 space-y-4">
+          <div id="quizBadgeEmoji" class="text-5xl">🏆</div>
+          <div class="font-mono-code text-xs amber-text">ATTESTATSIYA YAKUNLANDI</div>
+          <h3 id="quizRankTitle" class="font-orbitron text-2xl sm:text-3xl font-black accent-text">VAQT ARXITEKTORI</h3>
+          <p id="quizSummaryText" class="text-sm text-slate-300 max-w-lg mx-auto"></p>
+          <button id="restartQuizBtn" class="glow-btn px-6 py-3 rounded-2xl font-orbitron text-xs sm:text-sm cursor-pointer">
+            ↻ VIKTORINANI QAYTA BOSHLASH
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#05060b]/90 py-6 text-center text-xs font-mono-code text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>XRONOS // VAQT MASHINASI VA KVANT ARXIVI — 2026</span>
+      <span class="accent-text">BARCHA VAQT CHIZIQLARI SINXRONLANGAN</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =====================================================================
+       1. WEB AUDIO API SYNTHESIZER (SCI-FI SOUND EFFECTS)
+       ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSciFiTone(type = 'click') {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'warp') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(110, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.45);
+          osc.frequency.exponentialRampToValueAtTime(180, now + 0.9);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.92);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (e) {
+        // Ignore audio block errors on strict browsers
+      }
+    }
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'OVOZ: YOQ' : 'OVOZ: O‘CH';
+      if (soundEnabled) playSciFiTone('click');
+    });
+
+    /* =====================================================================
+       2. TOAST NOTIFICATION HELPER
+       ===================================================================== */
+    let toastTimer = null;
+    function showToast(title, msg, icon = '⚡') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3400);
+    }
+
+    /* =====================================================================
+       3. QUANTUM VORTEX & WARP CANVAS BACKGROUND
+       ===================================================================== */
+    const canvas = document.getElementById('vortexCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    let mouse = { x: width / 2, y: height / 2 };
+    let warpSpeedMultiplier = 1;
+    let particleColorPrimary = '#00f5d4';
+    let particleColorSecondary = '#ff9f1c';
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    const particles = Array.from({ length: 140 }, (_, i) => ({
+      angle: Math.random() * Math.PI * 2,
+      radius: 30 + Math.random() * Math.max(width, height) * 0.65,
+      speed: 0.0015 + Math.random() * 0.004,
+      size: 1 + Math.random() * 2.4,
+      isSecondary: i % 4 === 0
+    }));
+
+    function animateVortex() {
+      ctx.fillStyle = warpSpeedMultiplier > 2 ? 'rgba(6, 7, 13, 0.16)' : 'rgba(6, 7, 13, 0.28)';
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width * 0.5 + (mouse.x - width * 0.5) * 0.08;
+      const cy = height * 0.5 + (mouse.y - height * 0.5) * 0.08;
+
+      for (const p of particles) {
+        p.angle += p.speed * warpSpeedMultiplier;
+        if (warpSpeedMultiplier > 2) {
+          p.radius -= 2.5 * warpSpeedMultiplier;
+          if (p.radius < 15) p.radius = Math.max(width, height) * 0.65;
+        }
+
+        const x = cx + Math.cos(p.angle) * p.radius;
+        const y = cy + Math.sin(p.angle) * (p.radius * 0.62);
+
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * (warpSpeedMultiplier > 2 ? 1.4 : 1), 0, Math.PI * 2);
+        ctx.fillStyle = p.isSecondary ? particleColorSecondary : particleColorPrimary;
+        ctx.globalAlpha = 0.65;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateVortex);
+    }
+    animateVortex();
+
+    /* =====================================================================
+       4. LIVE CLOCK & NAVIGATION
+       ===================================================================== */
+    function updateLiveClock() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const str = `2026.${pad(now.getMonth() + 1)}.${pad(now.getDate())} // ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+      document.getElementById('liveClock').textContent = str;
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    document.querySelectorAll('.nav-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playSciFiTone('click');
+        document.querySelectorAll('.nav-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById(btn.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* =====================================================================
+       5. TIME TRAVEL CONSOLE DATA & LOGIC
+       ===================================================================== */
+    const ERAS = [
+      {
+        id: 'cretaceous',
+        shortYear: '-65 MLN',
+        displayYear: '65,000,000 M.A.',
+        deltaText: '-65,002,026 YIL',
+        eraCode: 'ERA-KPG',
+        shortLabel: 'BO‘R DAVRI',
+        icon: '🦖',
+        subtitle: 'MEZOZOY ERASI // ULKAN REPTILIYALAR HUKMRONLIGI',
+        title: '65,000,000 M.A. // BO‘R DAVRI O‘RMONLARI',
+        danger: 'XAVF: O‘TA YUQORI',
+        dangerClass: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+        desc: 'Kislorodga boy ulkan paporotnik o‘rmonlari, vulqon faolligi va Tirannozavrlar davri. Yukatan yarim oroliga asteroid urilishidan atigi bir necha oy oldingi tarixiy lahza.',
+        temp: '+32°C',
+        co2: '1,400 ppm',
+        rad: '0.09 µSv',
+        civ: '0.00 Tip',
+        artifactName: 'Qahrabo Ichidagi Qadimiy DNK',
+        artifactDetail: '80 million yillik qahrabo tomchisi ichida saqlanib qolgan qadimiy hasharot va o‘simlik sporalari.',
+        artifactSecret: 'SKANER NATIJASI: Qahrabo tarkibida noma’lum iridiy izotoplari aniqlandi — kosmik to‘qnashuv yaqinlashmoqda!',
+        theme: { primary: '#4ade80', secondary: '#facc15', glow: 'rgba(74, 222, 128, 0.35)' }
+      },
+      {
+        id: 'samarkand',
+        shortYear: '1400',
+        displayYear: '1400-YIL',
+        deltaText: '-626 YIL',
+        eraCode: 'ERA-TMR',
+        shortLabel: 'BUYUK IPAK YO‘LI',
+        icon: '🕌',
+        subtitle: 'TEMURIYLAR RENESSANSI // ILM-FAN VA ME’MORCHILIK',
+        title: '1400-YIL // SAMARQAND VA ULUG‘BEK AKADEMIYASI',
+        danger: 'XAVF: O‘RTACHA',
+        dangerClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+        desc: 'Moviy gumbazlar, Buyuk Ipak yo‘li karvonlari va astronomiya maktabi gullab-yashnagan oltin asr. Samarqand rasadxonasida yulduzlar jadvali (Ziji Ko‘ragoniy) yaratilish arafasida.',
+        temp: '+16°C',
+        co2: '280 ppm',
+        rad: '0.08 µSv',
+        civ: '0.58 Tip',
+        artifactName: 'Samarqand Mis Usturlobi',
+        artifactDetail: '1018 ta yulduzning koordinatalarini yuksak aniqlikda hisoblovchi astronomik o‘lchov asbobi.',
+        artifactSecret: 'SKANER NATIJASI: Usturlob shkalasida zamonaviy hisob-kitoblardan atigi 0.004 daraja farq qiluvchi yil uzunligi yozilgan!',
+        theme: { primary: '#38bdf8', secondary: '#f59e0b', glow: 'rgba(56, 189, 248, 0.35)' }
+      },
+      {
+        id: 'apollo',
+        shortYear: '1969',
+        displayYear: '1969-YIL',
+        deltaText: '-57 YIL',
+        eraCode: 'ERA-APL',
+        shortLabel: 'KOSMIK POYGA',
+        icon: '🚀',
+        subtitle: 'INSONIYATNING ILK QADAMI // OY EKSPEDITSIYASI',
+        title: '1969-YIL // APOLLON-11 VA SOKINLIK DENGIZI',
+        danger: 'XAVF: PAST',
+        dangerClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+        desc: 'Tranzistorli kompyuterlar, analog telemetriya va insoniyatning o‘z sayyorasidan tashqariga ilk bor qadam qo‘ygan unutilmas tarixiy daqiqalari.',
+        temp: '+15°C',
+        co2: '324 ppm',
+        rad: '0.11 µSv',
+        civ: '0.70 Tip',
+        artifactName: 'AGC Parvoz Kompyuteri Moduli',
+        artifactDetail: 'Bor-yo‘g‘i 72 kilobayt xotira bilan kosmik kemani Oyga qo‘ndirgan afsonaviy elektron blok.',
+        artifactSecret: 'SKANER NATIJASI: Magnit o‘zakli xotirada qo‘nish paytidagi "1202 dasturiy ogohlantirish" kodi saqlanib qolgan.',
+        theme: { primary: '#a78bfa', secondary: '#fb923c', glow: 'rgba(167, 139, 250, 0.35)' }
+      },
+      {
+        id: 'present',
+        shortYear: '2026',
+        displayYear: '2026-YIL',
+        deltaText: '0 YIL (BAZA)',
+        eraCode: 'ERA-2026',
+        shortLabel: 'HOZIRGI DAVR',
+        icon: '🌐',
+        subtitle: 'KVANT AXBOROT ASRINING CHO‘QQISI',
+        title: '2026-YIL // TOSHKENT KVANT MARKAZI',
+        danger: 'XAVF: PAST',
+        dangerClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+        desc: 'Sun’iy intellekt, kvant aloqa tarmoqlari va qayta tiklanuvchi energiya insoniyat kundalik hayotiga to‘liq integratsiya bo‘lgan davr. Vaqt sayohati nazariyasi ilk bor amaliy tajribaga aylandi.',
+        temp: '+18°C',
+        co2: '424 ppm',
+        rad: '0.12 µSv',
+        civ: '0.74 Tip',
+        artifactName: 'Kvant Xrono-Modulyator Kristalli',
+        artifactDetail: 'Ushbu davrda vaqt oqimini barqarorlashtiruvchi sun’iy kvant panjarasi.',
+        artifactSecret: 'SKANER NATIJASI: Kristall ichidagi kubitlar -273.14°C haroratda 99.998% kogerentlikni saqlab turibdi.',
+        theme: { primary: '#00f5d4', secondary: '#ff9f1c', glow: 'rgba(0, 245, 212, 0.35)' }
+      },
+      {
+        id: 'mars2099',
+        shortYear: '2099',
+        displayYear: '2099-YIL',
+        deltaText: '+73 YIL',
+        eraCode: 'ERA-MRS',
+        shortLabel: 'MARS KOLONIYASI',
+        icon: '🏙️',
+        subtitle: 'IKKI SAYYORALI SIVILIZATSIYA // OLIMP SHAHRI',
+        title: '2099-YIL // MARS GUMBАZ SHAHARLARI',
+        danger: 'XAVF: O‘RTACHA',
+        dangerClass: 'bg-amber-500/20 text-amber-300 border-amber-400/30',
+        desc: 'Qizil sayyoraning Valles Marineris kanyonida barpo etilgan shaffof aerogel gumbazli megapolislar. Termoyadro reaktorlari va atmosferani terraforming qilish tizimlari ishga tushgan.',
+        temp: '-24°C',
+        co2: '95% (Tashqi)',
+        rad: '0.48 µSv',
+        civ: '0.89 Tip',
+        artifactName: 'Plazma Magnetosfera Generatori',
+        artifactDetail: 'Mars shaharlarini quyosh radiatsiyasidan himoya qiluvchi sun’iy magnit maydon emitteri.',
+        artifactSecret: 'SKANER NATIJASI: Generator Mars qutblaridagi muzliklarni eritish darajasini 14% ga tezlashtirgan.',
+        theme: { primary: '#fb7185', secondary: '#38bdf8', glow: 'rgba(251, 113, 133, 0.35)' }
+      },
+      {
+        id: 'dyson3050',
+        shortYear: '3050',
+        displayYear: '3050-YIL',
+        deltaText: '+1,024 YIL',
+        eraCode: 'ERA-DYS',
+        shortLabel: 'DAYSON SFERASI',
+        icon: '⚛️',
+        subtitle: 'II-TIP KARDASHEV SIVILIZATSIYASI',
+        title: '3050-YIL // YULDUZ ENERGIYASI ARXIPELAGI',
+        danger: 'XAVF: NOMA’LUM',
+        dangerClass: 'bg-purple-500/20 text-purple-300 border-purple-400/30',
+        desc: 'Insoniyat Quyosh atrofida millionlab quyosh kollektorlaridan iborat Dayson halqasini qurib bitkazgan. Yulduzlararo sayohatlar va neyron-kvant ong yuklash texnologiyalari odatiy holga aylangan.',
+        temp: '+21°C (Sun’iy)',
+        co2: '310 ppm',
+        rad: '0.05 µSv',
+        civ: '1.92 Tip',
+        artifactName: 'Nol-Nuqta Vakuum Kondensatori',
+        artifactDetail: 'Kvant vakuum fluktuatsiyalaridan sof energiya ajratib oluvchi sferik reaktor yadrosi.',
+        artifactSecret: 'SKANER NATIJASI: Qurilma 1 kub santimetr hajmda butun Yer shahrini 40 yil ta’minlay oladigan energiya saqlaydi!',
+        theme: { primary: '#e879f9', secondary: '#22d3ee', glow: 'rgba(232, 121, 249, 0.35)' }
+      }
+    ];
+
+    let selectedEraIndex = 3;
+    let activeEraIndex = 3;
+    let jumpCount = 1;
+
+    const eraSelectorGrid = document.getElementById('eraSelectorGrid');
+    const eraSlider = document.getElementById('eraSlider');
+
+    function renderEraButtons() {
+      eraSelectorGrid.innerHTML = '';
+      ERAS.forEach((era, idx) => {
+        const isSelected = idx === selectedEraIndex;
+        const btn = document.createElement('button');
+        btn.className = `p-3 rounded-2xl border text-left transition cursor-pointer ${
+          isSelected
+            ? 'bg-white/15 border-teal-400 shadow-lg'
+            : 'bg-white/5 border-white/10 hover:bg-white/10'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xl">${era.icon}</span>
+            <span class="font-mono-code text-[11px] font-bold ${isSelected ? 'accent-text' : 'text-slate-400'}">${era.shortYear}</span>
+          </div>
+          <div class="font-orbitron text-xs font-bold mt-1.5 truncate">${era.shortLabel}</div>
+        `;
+        btn.addEventListener('click', () => {
+          playSciFiTone('click');
+          selectEraPreview(idx);
+        });
+        eraSelectorGrid.appendChild(btn);
+      });
+    }
+
+    function selectEraPreview(idx) {
+      selectedEraIndex = idx;
+      eraSlider.value = idx;
+      const era = ERAS[idx];
+      document.getElementById('dialYearText').textContent = era.shortYear;
+      document.getElementById('dialEraShort').textContent = era.shortLabel;
+      document.getElementById('eraCodeBadge').textContent = era.eraCode;
+      renderEraButtons();
+    }
+
+    eraSlider.addEventListener('input', (e) => {
+      playSciFiTone('click');
+      selectEraPreview(Number(e.target.value));
+    });
+
+    function applyEraToViewport(idx) {
+      activeEraIndex = idx;
+      const era = ERAS[idx];
+
+      // Update CSS variables for dynamic era theme
+      document.documentElement.style.setProperty('--accent-primary', era.theme.primary);
+      document.documentElement.style.setProperty('--accent-secondary', era.theme.secondary);
+      document.documentElement.style.setProperty('--accent-glow', era.theme.glow);
+      document.documentElement.style.setProperty('--border-color', era.theme.glow);
+      particleColorPrimary = era.theme.primary;
+      particleColorSecondary = era.theme.secondary;
+
+      // Update Viewport Content
+      document.getElementById('eraHologramIcon').textContent = era.icon;
+      document.getElementById('eraSubtitle').textContent = era.subtitle;
+      document.getElementById('eraTitle').textContent = era.title;
+      const dangerBadge = document.getElementById('eraDangerBadge');
+      dangerBadge.textContent = era.danger;
+      dangerBadge.className = `px-3 py-1 rounded-xl text-xs font-mono-code font-bold border ${era.dangerClass}`;
+
+      document.getElementById('eraDescription').textContent = era.desc;
+      document.getElementById('statTemp').textContent = era.temp;
+      document.getElementById('statCo2').textContent = era.co2;
+      document.getElementById('statRad').textContent = era.rad;
+      document.getElementById('statCiv').textContent = era.civ;
+      document.getElementById('artifactName').textContent = era.artifactName;
+      document.getElementById('artifactDetail').textContent = era.artifactDetail;
+      document.getElementById('timeDeltaDisplay').textContent = era.deltaText;
+    }
+
+    document.getElementById('jumpBtn').addEventListener('click', () => {
+      playSciFiTone('warp');
+      const overlay = document.getElementById('warpOverlay');
+      overlay.style.opacity = '0.92';
+      warpSpeedMultiplier = 16;
+
+      setTimeout(() => {
+        applyEraToViewport(selectedEraIndex);
+        jumpCount++;
+        document.getElementById('jumpCountDisplay').textContent = String(jumpCount).padStart(3, '0');
+        overlay.style.opacity = '0';
+      }, 420);
+
+      setTimeout(() => {
+        warpSpeedMultiplier = 1;
+        const era = ERAS[selectedEraIndex];
+        showToast('VAQT SAKRASHI YAKUNLANDI', `Siz muvaffaqiyatli tarzda ${era.displayYear} davriga o‘tdingiz!`, era.icon);
+      }, 950);
+    });
+
+    document.getElementById('scanArtifactBtn').addEventListener('click', () => {
+      playSciFiTone('success');
+      const era = ERAS[activeEraIndex];
+      document.getElementById('artifactDetail').textContent = era.artifactSecret;
+      showToast('ARTEFAKT TAHLILI', 'Kvant skaneri yashirin ma’lumotni ochdi.', '📡');
+    });
+
+    renderEraButtons();
+    selectEraPreview(3);
+    applyEraToViewport(3);
+
+    /* =====================================================================
+       6. BUTTERFLY EFFECT SIMULATOR
+       ===================================================================== */
+    const ANOMALIES = [
+      {
+        id: 'tesla',
+        year: '1901-YIL',
+        title: 'Nikola Tesla simsiz energiya minorasini yakunladi',
+        desc: 'Uordenkliff minorasi butun Yer shariga bepul va simsiz elektr energiyasi uzata boshladi.',
+        techDelta: +65,
+        ecoDelta: +24,
+        riskDelta: +22,
+        active: false
+      },
+      {
+        id: 'alexandria',
+        year: '48-YIL M.A.',
+        title: 'Iskandariya kutubxonasi yong‘indan saqlab qolindi',
+        desc: 'Qadimgi dunyoning 500,000 dan ortiq ilmiy qo‘lyozmalari yo‘qolmadi va sanoat inqilobi 800 yil ertaroq boshlandi.',
+        techDelta: +80,
+        ecoDelta: -8,
+        riskDelta: +30,
+        active: false
+      },
+      {
+        id: 'samarkand_quantum',
+        year: '1437-YIL',
+        title: 'Samarqandda ilk mexanik hisoblash mashinasi yaratildi',
+        desc: 'Ulug‘bek rasadxonasi olimlari murakkab differensial hisoblash mexanizmini ixtiro qildi.',
+        techDelta: +55,
+        ecoDelta: +12,
+        riskDelta: +18,
+        active: false
+      },
+      {
+        id: 'asteroid_miss',
+        year: '65 MLN M.A.',
+        title: 'Chiksulub asteroidi Yerni chetlab o‘tdi',
+        desc: 'Dinozavrlar qirilib ketmadi; aqlli reptiloid sivilizatsiyasi evolyutsiyasi boshlandi.',
+        techDelta: +40,
+        ecoDelta: +15,
+        riskDelta: +45,
+        active: false
+      }
+    ];
+
+    function renderButterflyToggles() {
+      const container = document.getElementById('butterflyTogglesList');
+      container.innerHTML = '';
+      ANOMALIES.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'xronos-card rounded-2xl p-4 flex items-center justify-between gap-4';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">${item.year}</span>
+              <span class="font-bold text-sm text-white">${item.title}</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">${item.desc}</p>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer shrink-0">
+            <input type="checkbox" class="sr-only anomaly-toggle" data-idx="${index}" ${item.active ? 'checked' : ''} />
+            <div class="toggle-track w-12 h-6 bg-white/15 rounded-full transition duration-300 flex items-center px-1">
+              <div class="toggle-dot w-4 h-4 bg-white rounded-full transition-transform duration-300"></div>
+            </div>
+          </label>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.anomaly-toggle').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.idx);
+          ANOMALIES[i].active = e.target.checked;
+          playSciFiTone(e.target.checked ? 'success' : 'click');
+          recalculateButterflyReality();
+        });
+      });
+    }
+
+    function recalculateButterflyReality() {
+      const activeList = ANOMALIES.filter((a) => a.active);
+      let tech = 100;
+      let eco = 62;
+      let risk = 0;
+
+      activeList.forEach((a) => {
+        tech += a.techDelta;
+        eco += a.ecoDelta;
+        risk += a.riskDelta;
+      });
+
+      eco = Math.max(10, Math.min(100, eco));
+      risk = Math.min(99, risk);
+      const stability = Math.max(5, 100 - risk);
+
+      document.getElementById('altTechScore').textContent = tech;
+      document.getElementById('altEcoScore').textContent = eco + '%';
+      document.getElementById('altParadoxRisk').textContent = risk + '%';
+      document.getElementById('stabilityPercent').textContent = stability + '%';
+      document.getElementById('stabilityBar').style.width = stability + '%';
+
+      const codeEl = document.getElementById('timelineCode');
+      const titleEl = document.getElementById('altWorldTitle');
+      const descEl = document.getElementById('altWorldDesc');
+
+      if (activeList.length === 0) {
+        codeEl.textContent = 'ALPHA-2026 // ASLIY';
+        titleEl.textContent = 'Standart Raqamli Sivilizatsiya';
+        descEl.textContent = 'Tarix o‘zining tabiiy o‘zanida rivojlangan. Insoniyat kosmik tadqiqotlarni endi boshlamoqda, energiya asosan an’anaviy va quyosh manbalaridan olinadi.';
+      } else if (activeList.some((a) => a.id === 'asteroid_miss')) {
+        codeEl.textContent = 'OMEGA-SAUR-2026 // EKZOTIK';
+        titleEl.textContent = 'Mezozoy Texno-Imperiyasi';
+        descEl.textContent = 'Sutemizuvchilar o‘rniga yuqori intellektli teropodlar sivilizatsiyasi hukmron. Megashaharlar ulkan tropik o‘rmonlar bilan uyg‘unlashgan va kvant texnologiyasi biologik kristallarga asoslangan.';
+      } else if (activeList.length >= 2) {
+        codeEl.textContent = `HYPER-NEXUS-${2026 + activeList.length * 111}`;
+        titleEl.textContent = 'Kvant-Uyg‘onish Sivilizatsiyasi (III-Bosqich)';
+        descEl.textContent = 'Ilm-fanning asrlar davomidagi uzluksiz rivoji va simsiz energiya tufayli 2026-yilga kelib insoniyat allaqachon Alfa Sentavra yulduziga zondlar uchirgan va ekologik inqiroz butunlay bartaraf etilgan.';
+      } else {
+        const single = activeList[0];
+        codeEl.textContent = `BETA-${single.id.toUpperCase()}-2026`;
+        titleEl.textContent = 'Tezlashgan Texnologik Sakrash';
+        descEl.textContent = `"${single.title}" hodisasi tufayli 2026-yil texnologik darajasi 150 yil oldinga siljidi. Havo transporti, toza energiya va kvant aloqa tarmoqlari butun dunyoni qamrab olgan.`;
+      }
+    }
+
+    document.getElementById('resetButterflyBtn').addEventListener('click', () => {
+      ANOMALIES.forEach((a) => (a.active = false));
+      playSciFiTone('click');
+      renderButterflyToggles();
+      recalculateButterflyReality();
+      showToast('VAQT CHIZIG‘I TIKLANDI', 'Barcha tarixiy anomaliyalar bekor qilindi.', '🦋');
+    });
+
+    renderButterflyToggles();
+    recalculateButterflyReality();
+
+    /* =====================================================================
+       7. TIME CAPSULE (LOCALSTORAGE) & PARADOX LAB
+       ===================================================================== */
+    const STORAGE_KEY = 'xronos_time_capsules_v1';
+
+    function generateQuantumHash(str) {
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return 'QX-' + (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+    }
+
+    function loadCapsules() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [
+        {
+          id: 1,
+          sender: 'Arxitektor Xronos',
+          targetYear: '2099',
+          message: '2099-yil avlodlariga salom! Umid qilamizki, Mars gumbazlari ostida ham Toshkent palovi tayyorlanmoqda.',
+          hash: 'QX-9F4A12C8',
+          created: '2026.11.30'
+        }
+      ];
+    }
+
+    function saveCapsules(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderCapsules() {
+      const list = loadCapsules();
+      const container = document.getElementById('capsulesList');
+      document.getElementById('capsuleCountBadge').textContent = `${list.length} ta kapsula`;
+      container.innerHTML = '';
+
+      list.forEach((cap) => {
+        const yearsLeft = Number(cap.targetYear) - 2026;
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-1.5';
+        item.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-xs accent-text">${escapeHtml(cap.sender)}</span>
+              <span class="text-[10px] font-mono-code px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">MANZIL: ${cap.targetYear}-YIL (+${yearsLeft} YIL)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono-code text-[10px] text-slate-400">${cap.hash}</span>
+              <button data-del="${cap.id}" class="text-xs text-rose-400 hover:text-rose-300 cursor-pointer" title="O‘chirish">✕</button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">${escapeHtml(cap.message)}</p>
+        `;
+        container.appendChild(item);
+      });
+
+      container.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.del);
+          const updated = loadCapsules().filter((c) => c.id !== id);
+          saveCapsules(updated);
+          playSciFiTone('click');
+          renderCapsules();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    document.getElementById('capsuleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sender = document.getElementById('capSender').value.trim();
+      const targetYear = document.getElementById('capTargetYear').value;
+      const message = document.getElementById('capMessage').value.trim();
+      if (!sender || !message) return;
+
+      const list = loadCapsules();
+      list.unshift({
+        id: Date.now(),
+        sender,
+        targetYear,
+        message,
+        hash: generateQuantumHash(sender + message + Date.now()),
+        created: '2026.11.30'
+      });
+      saveCapsules(list);
+      document.getElementById('capMessage').value = '';
+      playSciFiTone('success');
+      renderCapsules();
+      showToast('KAPSULA MUHRLANDI', `Xabar ${targetYear}-yil vaqt oqimiga muvaffaqiyatli joylandi!`, '🔐');
+    });
+
+    renderCapsules();
+
+    // Paradox Lab Interactions
+    const PARADOX_MODELS = {
+      novikov: {
+        title: 'NOVIKOV PRINSIPI: O‘TMISH O‘ZGARMASDIR',
+        desc: 'Kvant ehtimollik qonunlariga ko‘ra, o‘tmishni o‘zgartirishga qaratilgan har qanday urinish paradoksni keltirib chiqarmaydigan hodisalar zanjiriga aylanadi. Sizning harakatingiz aslida tarixning o‘z bir qismi bo‘lgan.'
+      },
+      multiverse: {
+        title: 'EVERETT MODELI: YANGI OLAM TUG‘ILDI',
+        desc: 'Siz o‘tmishni o‘zgartirgan lahzada koinot to‘lqin funksiyasi ikkiga ajraldi. Yangi parallel olamda vaqt mashinasi ixtiro qilinmadi, ammo siz kelgan asliy olam o‘zgarishsiz mavjud bo‘lib qolaveradi.'
+      },
+      collapse: {
+        title: 'KVANT SUPERPOZITSIYA: VAQT HALQASI',
+        desc: 'Sabab va oqibat zanjiri uzilgani sababli siz bir vaqtning o‘zida ham mavjud, ham mavjud bo‘lmagan kvant holatiga o‘tasiz — bu xronologik himoya gipotezasi tomonidan taqiqlangan.'
+      }
+    };
+
+    document.querySelectorAll('.paradox-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playSciFiTone('click');
+        const key = btn.dataset.paradox;
+        const model = PARADOX_MODELS[key];
+        document.getElementById('paradoxResultTitle').textContent = model.title;
+        document.getElementById('paradoxResultDesc').textContent = model.desc;
+      });
+    });
+
+    /* =====================================================================
+       8. QUANTUM & TIME PHYSICS QUIZ
+       ===================================================================== */
+    const QUIZ_QUESTIONS = [
+      {
+        cat: 'NISBIYLIK NAZARIYASI',
+        q: 'Eynshteynning maxsus nisbiylik nazariyasiga ko‘ra, yorug‘lik tezligiga yaqin tezlikda harakatlanayotgan kosmik kemada vaqt qanday o‘tadi?',
+        options: ['Yer dagiga qaraganda sekinroq', 'Yer dagiga qaraganda tezroq', 'Hech qanday farq bo‘lmaydi', 'Vaqt orqaga qaytadi'],
+        correct: 0,
+        explain: 'Tezlik ortishi bilan vaqt sekinlashuvi (Time Dilation) yuz beradi — bu kelajakka sayohat qilishning ilmiy tasdiqlangan usulidir.'
+      },
+      {
+        cat: 'GRAVITATSIYA VA VAQT',
+        q: 'Qora tuynukning hodisalar ufqiga yaqinlashgan kuzatuvchi uchun tashqi koinotdagi vaqt qanday ko‘rinadi?',
+        options: ['To‘xtab qolgandek', 'Nihoyatda tezlashib ketgandek', 'Teskari aylangandek', 'O‘zgarishsiz'],
+        correct: 1,
+        explain: 'Kuchli gravitatsiya maydoni mahalliy vaqtni sekinlashtiradi, shuning uchun tashqi olam millionlab yillar tezlikda o‘tayotgandek ko‘rinadi.'
+      },
+      {
+        cat: 'KVANT FIZIKASI',
+        q: 'Ikki zarracha orasidagi masofadan qat’i nazar ularning holati bir zumda bog‘lanishi qanday ataladi?',
+        options: ['Kvant chigalligi (Entanglement)', 'Fotoeffekt', 'Termoyadro sintezi', 'Broun harakati'],
+        correct: 0,
+        explain: 'Kvant chigalligi (Quantum Entanglement) zarrachalarning hatto yorug‘lik yillari masofasida ham o‘zaro korrelyatsiyada bo‘lishini ta’minlaydi.'
+      },
+      {
+        cat: 'TARIX VA ASTRONOMIYA',
+        q: '15-asrda Samarqandda bunyod etilgan ulkan sekstantga ega rasadxona qaysi olim nomi bilan bog‘liq?',
+        options: ['Al-Xorazmiy', 'Mirzo Ulug‘bek', 'Abu Rayhon Beruniy', 'Ibn Sino'],
+        correct: 1,
+        explain: 'Mirzo Ulug‘bek 1420-yillarda Samarqandda o‘z davrining eng aniq astronomik rasadxonasini qurdirgan.'
+      },
+      {
+        cat: 'ASTROFIZIKA',
+        q: 'Yulduzning butun energiyasini yig‘ib olish uchun uning atrofida quriladigan nazariy megakonstruksiya nima deb ataladi?',
+        options: ['Dayson sferasi', 'Oort buluti', 'Koyper belbog‘i', 'Habbl halqasi'],
+        correct: 0,
+        explain: 'Fizik Friman Dayson 1960-yilda II-tip sivilizatsiyalar yulduz energiyasidan to‘liq foydalanish uchun shunday sfera qurishini taklif qilgan.'
+      },
+      {
+        cat: 'VAQT PARADOKSLARI',
+        q: 'O‘tmishga qaytib, o‘zining vaqt sayohatiga sabab bo‘lgan hodisani bekor qilish muammosi nima deb nomlanadi?',
+        options: ['Shredinger mushugi', 'Bobo paradoksi', 'Fermi paradoksi', 'Olbers paradoksi'],
+        correct: 1,
+        explain: 'Bobo paradoksi (Grandfather Paradox) sabab-oqibat zanjirining buzilishi bilan bog‘liq eng mashhur mantiqiy muammodir.'
+      },
+      {
+        cat: 'KOSMOLOGIYA',
+        q: 'Koinotda vaqt va makonning ikki uzoq nuqtasini qisqa yo‘l bilan bog‘lovchi nazariy tunnel nima?',
+        options: ['Chuqurcha (Wormhole / Eynshteyn-Rozen ko‘prigi)', 'Pulsar', 'Kvazar', 'Supernova'],
+        correct: 0,
+        explain: 'Eynshteyn-Rozen ko‘prigi (Wormhole) makon-vaqt egriligi orqali ikki nuqtani tutashtiruvchi nazariy tunneldir.'
+      },
+      {
+        cat: 'TERMODINAMIKA',
+        q: 'Nima sababdan fizika qonunlarida "Vaqt o‘qi" (Time’s Arrow) faqat kelajak tomonga yo‘nalgan?',
+        options: ['Entropiya doimo ortib borishi sababli', 'Yer o‘z o‘qi atrofida aylangani uchun', 'Yorug‘lik tezligi o‘zgargani uchun', 'Magnit qutblar almashgani uchun'],
+        correct: 0,
+        explain: 'Termodinamikaning ikkinchi qonuniga ko‘ra, yopiq tizimda tartibsizlik (entropiya) ortib boradi va bu vaqtning bir tomonlama oqimini belgilaydi.'
+      }
+    ];
+
+    let qIndex = 0;
+    let qScore = 0;
+    let qStreak = 0;
+    let qAnswered = false;
+
+    function renderQuizQuestion() {
+      const item = QUIZ_QUESTIONS[qIndex];
+      qAnswered = false;
+
+      document.getElementById('quizProgressText').textContent = `SAVOL ${qIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      document.getElementById('quizCategoryBadge').textContent = item.cat;
+      document.getElementById('quizProgressBar').style.width = `${((qIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      document.getElementById('quizQuestionText').textContent = item.q;
+      document.getElementById('quizFeedbackBox').classList.add('hidden');
+
+      const grid = document.getElementById('quizOptionsGrid');
+      grid.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-left text-sm font-medium transition cursor-pointer';
+        btn.innerHTML = `<span class="font-mono-code accent-text mr-2">${String.fromCharCode(65 + idx)}.</span> ${opt}`;
+        btn.addEventListener('click', () => handleQuizAnswer(idx, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedIdx, btnEl) {
+      if (qAnswered) return;
+      qAnswered = true;
+
+      const item = QUIZ_QUESTIONS[qIndex];
+      const allBtns = document.getElementById('quizOptionsGrid').querySelectorAll('button');
+
+      if (selectedIdx === item.correct) {
+        qStreak++;
+        qScore += 100 * qStreak;
+        playSciFiTone('success');
+        btnEl.classList.remove('bg-white/5', 'border-white/15');
+        btnEl.classList.add('bg-emerald-500/25', 'border-emerald-400', 'text-emerald-200');
+        document.getElementById('quizFeedbackText').innerHTML = `<strong class="text-emerald-400">TO‘G‘RI!</strong> ${item.explain}`;
+      } else {
+        qStreak = 0;
+        playSciFiTone('error');
+        btnEl.classList.remove('bg-white/5', 'border-white/15');
+        btnEl.classList.add('bg-rose-500/25', 'border-rose-400', 'text-rose-200');
+        allBtns[item.correct].classList.add('bg-emerald-500/20', 'border-emerald-400');
+        document.getElementById('quizFeedbackText').innerHTML = `<strong class="text-rose-400">XATO!</strong> ${item.explain}`;
+      }
+
+      document.getElementById('quizScore').textContent = qScore;
+      document.getElementById('quizStreak').textContent = qStreak + 'x';
+      document.getElementById('quizFeedbackBox').classList.remove('hidden');
+      document.getElementById('quizNextBtn').textContent =
+        qIndex === QUIZ_QUESTIONS.length - 1 ? 'NATIJANI KO‘RISH 🏆' : 'KEYINGI SAVOL ➔';
+    }
+
+    document.getElementById('quizNextBtn').addEventListener('click', () => {
+      playSciFiTone('click');
+      qIndex++;
+      if (qIndex < QUIZ_QUESTIONS.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById('quizContainer').classList.add('hidden');
+        const resScreen = document.getElementById('quizResultScreen');
+        resScreen.classList.remove('hidden');
+
+        let rank = 'KVANT STAJYOR';
+        let emoji = '🛰️';
+        if (qScore >= 1800) {
+          rank = 'OLIY VAQT ARXITEKTORI';
+          emoji = '👑';
+        } else if (qScore >= 900) {
+          rank = 'XRONO-NAVIGATOR';
+          emoji = '⚡';
+        }
+
+        document.getElementById('quizBadgeEmoji').textContent = emoji;
+        document.getElementById('quizRankTitle').textContent = rank;
+        document.getElementById('quizSummaryText').textContent = `Siz koinot va vaqt fizikasi bo‘yicha jami ${qScore} ball to‘pladingiz! Barcha parallel olamlar bo‘ylab sayohat qilishga ruxsat berildi.`;
+      }
+    });
+
+    document.getElementById('restartQuizBtn').addEventListener('click', () => {
+      playSciFiTone('click');
+      qIndex = 0;
+      qScore = 0;
+      qStreak = 0;
+      document.getElementById('quizScore').textContent = '0';
+      document.getElementById('quizStreak').textContent = '0x';
+      document.getElementById('quizResultScreen').classList.add('hidden');
+      document.getElementById('quizContainer').classList.remove('hidden');
+      renderQuizQuestion();
+    });
+
+    renderQuizQuestion();
+  </script>
+</body>
+</html>
